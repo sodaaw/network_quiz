@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>약자 암기 퀴즈</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="container" role="main">
+    <header class="header">
+      <h1 class="title">컴퓨터네트워크 약자 암기!!</h1>
+      <div class="mode-row" role="radiogroup" aria-label="출제 모드">
+        <button id="mode-seq" class="mode-btn" aria-pressed="true" aria-label="순서대로">순서대로</button>
+        <button id="mode-rand" class="mode-btn" aria-pressed="false" aria-label="랜덤">랜덤</button>
+      </div>
+    </header>
+
+    <section class="card" aria-live="polite">
+      <div class="prompt-label">다음 약자의 뜻을 소문자로 입력하세요.</div>
+      <div id="prompt" class="prompt" aria-label="문제"></div>
+      <form id="answer-form" class="answer-row" autocomplete="off">
+        <input id="answer" class="input" type="text" inputmode="latin" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="정답을 입력 (소문자)" aria-label="정답 입력">
+        <button id="submit" class="primary-btn" type="submit" aria-label="제출">제출</button>
+      </form>
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+      <div class="controls">
+        <button id="reveal" class="ghost-btn" aria-label="정답 보기">정답 보기 (R)</button>
+        <div class="spacer"></div>
+        <button id="prev" class="nav-btn" aria-label="이전">이전 (P)</button>
+        <button id="next" class="nav-btn" aria-label="다음">다음 (N)</button>
+      </div>
+      <div id="progress" class="progress" aria-label="진행률"></div>
+    </section>
+
+    <footer class="footer">
+      <div>Enter 제출 · N 다음 · P 이전 · R 정답</div>
+    </footer>
+  </main>
+
+  <script src="./script.js"></script>
+  <script>
+    // Focus input on load for quick mobile entry
+    window.addEventListener('load', function() {
+      const input = document.getElementById('answer');
+      if (input) setTimeout(() => input.focus(), 50);
+    });
+  </script>
+</body>
+</html>
+
+
