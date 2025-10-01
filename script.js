@@ -204,7 +204,7 @@
     e.preventDefault();
     const ok = checkAnswer();
     if (ok) {
-      setTimeout(() => { next(); }, 200);
+      setTimeout(() => { next(); }, 1500);
     }
   });
 
@@ -219,6 +219,14 @@
   document.addEventListener('keydown', function(e) {
     // Ignore when IME composing
     if (e.isComposing) return;
+    // Do not trigger shortcuts while typing in inputs/textareas/contenteditable
+    const target = e.target;
+    const isTyping = target && (
+      (target.tagName === 'INPUT') ||
+      (target.tagName === 'TEXTAREA') ||
+      target.isContentEditable
+    );
+    if (isTyping) return;
     const key = e.key.toLowerCase();
     if (key === 'enter') return; // handled by form submit
     if (key === 'n') { e.preventDefault(); next(); }
